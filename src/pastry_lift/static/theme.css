@@ -1,0 +1,28 @@
+:root{--fog:#e9eee2;--leaf:#547831;--ink:#263227;--leaf-dark:#334928;--soft:#fbfcf8;--warning:#87511f;--strut:#d0dac7;--radius:15px;--interval:16px;--measure:1080px;--aside:#f0f4e9;--small:13px;--box:#344a221c;--graph:#789451;--track:#d9e7cf}
+body{margin:0;background:var(--fog);color:var(--ink);font:15px/1.55 -apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(93vw,var(--measure));margin:30px auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:17px 0}
+header h1{margin:2px 0;color:var(--leaf-dark);font-size:clamp(1.55rem,5.5vw,3rem);line-height:1.1}
+.department{margin:0;color:var(--leaf-dark);font-size:.9rem;font-weight:750}
+nav a,.controls a{color:var(--leaf-dark);text-decoration-thickness:1px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-radius:var(--radius);background:var(--soft);padding:12px}
+.controls select,.controls button{font:inherit;border:1px solid var(--strut);color:var(--ink);padding:7px 11px;background:var(--aside);border-radius:5px}
+.controls button{color:white;background:var(--leaf);cursor:pointer}
+.verdict{margin-block:16px}
+#decision{padding:7px 10px;border-left:5px solid var(--leaf);font-size:1.2rem;color:var(--leaf-dark);background:var(--aside);margin:0 0 12px}
+#decision[data-code="pause-presale"]{color:var(--warning);border-color:var(--warning)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.kpis article{background:var(--soft);padding:10px 14px;border-radius:9px;box-shadow:0 3px 7px var(--box)}
+.kpis span{font-size:var(--small)}
+.kpis strong{display:block;font-size:1.55rem}
+.quality{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:var(--interval)}
+.quality .panel{min-width:0;background:var(--soft);border-radius:var(--radius);padding:15px;box-shadow:0 8px 21px var(--box)}
+.quality h2{border-bottom:2px solid var(--strut);font-size:1.03rem;padding-bottom:8px;margin-top:0}
+.quality ol{padding:0;list-style:none}
+.quality li{border-bottom:1px solid var(--strut);padding:.53em .1em;overflow-wrap:anywhere}
+#inspection li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(48px,1fr) auto;align-items:center;gap:8px;font-size:.88rem}
+.quality progress{width:100%;height:10px;accent-color:var(--graph);border-color:var(--track)}
+#context,footer{font-size:var(--small);color:var(--leaf-dark)}
+footer{padding:15px 0;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+@media(max-width:650px){.quality{grid-template-columns:1fr}.wrap{margin:12px auto}.kpis article{padding:7px 9px}}

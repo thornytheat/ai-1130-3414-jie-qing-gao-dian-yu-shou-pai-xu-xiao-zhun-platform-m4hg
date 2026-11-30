@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>节庆礼盒预售校准</title><link rel="stylesheet" href="/static/theme.css"><script defer src="/static/workbench.js"></script></head>
+<body><div class="wrap">
+<header><div><p class="department">门店预售 / 校准报告</p><h1>节庆礼盒预售校准</h1></div><nav aria-label="复核工具"><a href="/docs">接口</a></nav></header>
+<div class="controls"><label for="scenario">业务单据</label><select id="scenario"><option value="regular">正常业务</option><option value="exception">边界业务</option></select><button type="button" id="run">运行核验</button><a id="source" href="/api/scenarios/regular">查看输入</a></div>
+<section class="verdict" aria-label="业务结果"><h2 id="decision" role="status">待核验</h2><div class="kpis"><article><span>受检门店</span><strong id="metric0">—</strong></article><article><span>分桶数量</span><strong id="metric1">—</strong></article><article><span>待分配额度</span><strong id="metric2">—</strong></article></div></section>
+<main class="quality"><section class="panel"><h2>可靠性分桶</h2><p id="context"></p><ol id="inspection"></ol></section><section class="panel"><h2>门店额度</h2><ol id="evidence"></ol></section></main>
+<footer id="status" aria-live="polite">准备读取业务单据</footer>
+</div></body></html>
