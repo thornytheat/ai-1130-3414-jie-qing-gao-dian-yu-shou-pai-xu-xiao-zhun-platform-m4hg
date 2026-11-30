@@ -1,0 +1,73 @@
+{
+  "today": 25,
+  "grace": 3,
+  "snapshots": [
+    {
+      "key": "O1",
+      "store": "elm",
+      "day": 10,
+      "shown": 100,
+      "clicked": 25,
+      "paid": 5,
+      "pred_click": 0.25,
+      "pred_pay": 0.2
+    },
+    {
+      "key": "O2",
+      "store": "elm",
+      "day": 14,
+      "shown": 50,
+      "clicked": 10,
+      "paid": 2,
+      "pred_click": 0.2,
+      "pred_pay": 0.5
+    },
+    {
+      "key": "O3",
+      "store": "dock",
+      "day": 10,
+      "shown": 100,
+      "clicked": 20,
+      "paid": 12,
+      "pred_click": 0.2,
+      "pred_pay": 0.6
+    },
+    {
+      "key": "O4",
+      "store": "dock",
+      "day": 24,
+      "shown": 20,
+      "clicked": 6,
+      "paid": 1,
+      "pred_click": 0.3,
+      "pred_pay": 0.3
+    }
+  ],
+  "max_gap": 0.08,
+  "min_observations": 10,
+  "stores": [
+    "elm",
+    "dock"
+  ],
+  "total_quota": 10,
+  "prior_allocations": [
+    {
+      "store": "dock",
+      "slots": 8
+    },
+    {
+      "store": "elm",
+      "slots": 4
+    }
+  ],
+  "redeemed": [
+    {
+      "store": "dock",
+      "slots": 5
+    },
+    {
+      "store": "elm",
+      "slots": 2
+    }
+  ]
+}

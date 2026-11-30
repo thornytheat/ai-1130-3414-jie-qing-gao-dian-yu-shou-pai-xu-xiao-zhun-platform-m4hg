@@ -31,7 +31,7 @@ def health():
 
 
 @app.get("/api/scenarios/{name}")
-def scenario(name: Literal["regular", "exception"]):
+def scenario(name: Literal["regular", "exception", "original", "amendment"]):
     return {"case": name, "values": read_scenario(name)}
 
 
@@ -41,8 +41,14 @@ async def unavailable_sample(_, error):
 
 
 @app.get("/api/demo/{name}")
-def demo(name: Literal["regular", "exception"]):
+def demo(name: Literal["regular", "exception", "original", "amendment"]):
     return run(read_scenario(name), summary=True)
+
+
+@app.get("/api/amendment")
+def amendment_demo():
+    """唯一生效的改单额度单：以内置原单与修单复算。"""
+    return compare(read_scenario("original"), read_scenario("amendment"))
 
 
 app.post("/api/run")(run)

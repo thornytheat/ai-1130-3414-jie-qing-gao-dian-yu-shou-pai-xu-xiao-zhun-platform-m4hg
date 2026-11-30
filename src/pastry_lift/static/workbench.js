@@ -70,6 +70,47 @@ async function calculate() {
     element('scenario').disabled = false;
   }
 }
-element('run').addEventListener('click', calculate);
+function paintAmendment(sheet) {
+  element('inspection').replaceChildren();
+  element('evidence').replaceChildren();
+  element('decision').textContent = sheet.decision === 'issue-quota' ? '改单生效 · 签发预售额度' : '改单生效 · 暂停投放';
+  element('decision').dataset.code = sheet.decision;
+  metric(sheet.total_quota, sheet.frozen_old_quota.reduce((n, r) => n + r.slots, 0), sheet.remaining_integer_quota);
+  context('已兑名额保留；未兑旧额按最新校准裁决继续有效或冻结。');
+  for (const row of sheet.preserved_redemptions) line('inspection', `已兑保留 · ${row.store} · ${row.slots} 席`);
+  for (const row of sheet.continued_old_quota) line('inspection', `旧额继续有效 · ${row.store} · ${row.slots} 席`);
+  for (const row of sheet.frozen_old_quota) line('inspection', `旧额冻结 · ${row.store} · ${row.slots} 席`);
+  for (const row of sheet.allocations) line('evidence', `${row.store} · ${row.slots} 席`);
+  for (const store of sheet.uncalibrated_branches) line('evidence', `${store} · 两段未全过线 · 不新增额度`);
+  if (!element('evidence').children.length) line('evidence', '本单据无可列出的记录');
+  element('status').textContent = `改单额度单 · 剩余整数额度 ${sheet.remaining_integer_quota} · 核对${sheet.reconciled ? '通过' : '未通过'}`;
+}
+async function loadAmendment() {
+  element('source').href = '/api/amendment';
+  element('run').disabled = true;
+  element('scenario').disabled = true;
+  element('status').textContent = '正在复算改单';
+  try {
+    const report = await request('/api/amendment');
+    paintAmendment(report.sheet);
+  } catch (error) {
+    delete element('decision').dataset.code;
+    element('decision').textContent = '核验失败';
+    element('inspection').replaceChildren();
+    element('evidence').replaceChildren();
+    metric('—', '—', '—');
+    context('');
+    element('status').textContent = error.message;
+  } finally {
+    element('run').disabled = false;
+    element('scenario').disabled = false;
+  }
+}
+function calculateSelected() {
+  return element('scenario').value === 'amendment' && !element('scenario').disabled
+    ? loadAmendment()
+    : calculate();
+}
+element('run').addEventListener('click', calculateSelected);
 element('print')?.addEventListener('click', () => window.print());
 calculate();

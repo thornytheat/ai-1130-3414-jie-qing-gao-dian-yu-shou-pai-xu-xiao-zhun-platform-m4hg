@@ -21,6 +21,6 @@ docker compose exec -T app pytest -q
 
 CLI 的 `--input` 支持 JSON 文件与标准输入 `-`。`--stop-at` 可以在任一阶段停算。可将完整输出保存到文件，再执行 `verify <决策单路径> --input <原单据路径>` 核对。
 
-运行 `compare <原单据路径> <修订单据路径>` 可以得到变更阶段和业务交接动作。HTTP 可将两份单据作为 `original` 和 `amendment` 提交给 `/api/compare`。
+运行 `compare <原单据路径> <修订单据路径>` 可以得到变更阶段和业务交接动作。HTTP 可将两份单据作为 `original` 和 `amendment` 提交给 `/api/compare`。改单时输出的 `sheet` 是唯一生效的预售排序额度单：已兑名额保留，未兑旧额按最新校准裁决继续有效或冻结，剩余整数额度可核对。内置改单样例 `--case original` / `--case amendment`。
 
 [业务规格](docs/SPEC.md)

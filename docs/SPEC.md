@@ -47,3 +47,16 @@
 输入字段 `store_health`、`total_quota`、`still_open`。
   
 对账字段 `decision`、`handoff.allocations`、`handoff.unassigned`。
+
+## 改单排序额度单
+
+改单沿用既有 `compare`（CLI `compare <原单> <修单>`，HTTP `/api/compare`）入口，只输出一张唯一生效的额度单 `sheet`，而非并列两份。原单可携带 `prior_allocations`（原单门店额度）与 `redeemed`（已兑名额）；修单未重复登记时从原单继承。
+
+- `effective` 恒为 `amendment`、`supersedes` 为 `original`：修单签发即取代原单，不得同时生效。
+- 已兑名额 `preserved_redemptions` 必须全部保留，即使该门店最新校准失准。
+- 未兑旧额按最新校准裁决：仍合格且在新份额内的记为继续有效 `continued_old_quota`，其余记为冻结 `frozen_old_quota`。
+- 新增额度只发给点击与付款两段样本量都够、且误差未过线的门店；失准门店在 `uncalibrated_branches` 中列出且 `new` 为 0。
+- 剩余整数额度 `remaining_integer_quota` 与 `allocations` 之和须核对回 `total_quota`（`reconciled`）。
+- 未走完付款观察窗口的晚到付款批次留在 `still_open`/`pending_batches` 待办，不参与成熟校准。
+
+`presale_quota` 输入增加可选的 `prior_allocations`、`redeemed`（`[{"store", "slots"}]`，也接受 `{门店: 名额}` 映射）；同时给出两者即按改单裁决，否则保持原分配语义。对账字段另含 `revision.stores[*].continued`、`revision.stores[*].frozen`、`revision.unassigned`。

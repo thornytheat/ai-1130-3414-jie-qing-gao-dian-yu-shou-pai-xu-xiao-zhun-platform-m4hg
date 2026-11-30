@@ -22,7 +22,7 @@ def execute(values):
 
 def inspect(values):
     document, result = evaluate(values)
-    relevant = document.model_dump(mode="json")
+    relevant = document.model_dump(mode="json", exclude_none=True)
     return dict(
         stage=STAGE,
         input_sha256=digest(relevant),
